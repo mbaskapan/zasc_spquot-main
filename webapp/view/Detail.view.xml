@@ -1,0 +1,523 @@
+<mvc:View
+    controllerName="com.borusan.ascSpQuotation.controller.Detail"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.uxap">
+
+    <Page
+        id="detailPage"
+        busy="{appView>/detailBusy}"
+        busyIndicatorDelay="0"
+        navButtonPress="onNavBack"
+		showNavButton="true"
+        title="{detailView>/pageTitle}"
+		showHeader="true">
+        <content>
+            <u:ObjectPageLayout
+                id="detailObjectPage"
+                showTitleInHeaderContent="false"
+                upperCaseAnchorBar="false">
+
+                <u:headerTitle>
+                    <u:ObjectPageHeader
+                        id="idQuotationPageHeader"
+                        objectTitle="{= ${dealerModel>/Header/ObjectId} ? ${i18n>quotationNo} + ' : ' + ${dealerModel>/Header/ObjectId} + (${dealerModel>/Header/DealerName} ? ' - ' + ${dealerModel>/Header/DealerName} : '') : (${dealerModel>/Header/DealerName} || '') }"
+                        isActionAreaAlwaysVisible="true">
+                        <u:actions>
+                            <u:ObjectPageHeaderActionButton
+                                id="messageButtonHeader"
+                                icon="{= ${detailView>/messageCount} > 0 ? 'sap-icon://message-error' : 'sap-icon://message-popup' }"
+                                type="Transparent"
+                                enabled="{= ${detailView>/messageCount} > 0 }"
+                                tooltip="{= ${detailView>/messageCount} > 0 ? ${detailView>/messageCount} + ' ' + ${i18n>messagesAvailable} : ${i18n>noMessages} }"
+                                press="onMessagesButtonPress"
+                                hideText="true"/>
+                            <u:ObjectPageHeaderActionButton
+                                id="idSimulationButton"
+                                icon="sap-icon://simulate"
+                                text="{i18n>simulate}"
+                                type="Emphasized"
+                                press="onPressSimulate"
+                                enabled="{detailView>/saveButton}"
+                                tooltip="{i18n>simulate}"
+                                hideText="false"/>
+                            <u:ObjectPageHeaderActionButton
+                                id="idEditButton"
+                                icon="sap-icon://edit"
+                                text="{i18n>edit}"
+                                type="Emphasized"
+                                press="onPressEdit"
+                                enabled="{detailView>/editButton}"
+                                visible="{detailView>/serverEditable}"
+                                tooltip="{i18n>edit}"
+                                hideText="false"/>
+                            <u:ObjectPageHeaderActionButton
+                                id="idEditDisabledButton"
+                                icon="sap-icon://message-warning"
+                                type="Transparent"
+                                enabled="false"
+                                visible="{= !${detailView>/serverEditable} }"
+                                tooltip="{dealerModel>/Header/EditableMessage}"
+                                hideText="true"/>
+                            <u:ObjectPageHeaderActionButton
+                                id="idSaveButton"
+                                icon="sap-icon://save"
+                                text="{i18n>save}"
+                                type="Accept"
+                                press="onPressSave"
+                                enabled="{detailView>/saveButton}"
+                                tooltip="{i18n>save}"
+                                hideText="false"/>
+                            <u:ObjectPageHeaderActionButton
+                                id="idCancelButton"
+                                icon="sap-icon://reset"
+                                text="{i18n>cancel}"
+                                type="Transparent"
+                                press="onPressCancel"
+                                enabled="{detailView>/cancelButton}"
+                                tooltip="{i18n>cancel}"
+                                hideText="false"/>
+                        </u:actions>
+                    </u:ObjectPageHeader>
+                </u:headerTitle>
+
+                <u:sections>
+                    <!-- Tab 1 - Genel Bilgiler -->
+                    <u:ObjectPageSection title="{i18n>genelBilgiler}" titleUppercase="false">
+                        <u:subSections>
+                            <u:ObjectPageSubSection>
+                                <u:blocks>
+                                    <f:SimpleForm
+                                        editable="true"
+                                        layout="ResponsiveGridLayout"
+                                        labelSpanXL="4"
+                                        labelSpanL="4"
+                                        labelSpanM="4"
+                                        labelSpanS="12"
+                                        adjustLabelSpan="false"
+                                        emptySpanXL="0"
+                                        emptySpanL="0"
+                                        emptySpanM="0"
+                                        emptySpanS="0"
+                                        columnsXL="2"
+                                        columnsL="2"
+                                        columnsM="2"
+                                        singleContainerFullSize="false">
+                                        <f:content>
+                                            <core:Title text="{i18n>genelBilgiler}"/>
+
+                                            <Label text="{i18n>siparisVeren}" required="{dealerModel>/formEditable}"/>
+                                            <Input
+                                                id="idInputSoldToPartner"
+                                                required="true"
+                                                editable="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'SOLD_TO_PARTNER'}], formatter: '.formatter.editableFormat'}"
+                                                enabled="{detailView>/soldToPartnerInputEnabled}"
+                                                placeholder="{i18n>smartSearch}"
+                                                value="{dealerModel>/Header/SoldToPartnerName}"
+                                                showSuggestion="true"
+                                                suggest=".onSoldToPartnerSuggest"
+                                                maxSuggestionWidth="50%"
+                                                suggestionItems="{ path: 'SoldToPartySuggest>/', templateShareable: true }"
+                                                filterSuggests="false"
+                                                suggestionItemSelected=".onSoldToPartnerSelect">
+                                                <suggestionItems>
+                                                    <core:ListItem
+                                                        text="{= !! ${SoldToPartySuggest>Fullname} ? ${SoldToPartySuggest>Fullname} : ${SoldToPartySuggest>Name1} }"
+                                                        additionalText="{SoldToPartySuggest>Partner}"
+                                                        key="{SoldToPartySuggest>Partner}"/>
+                                                </suggestionItems>
+                                            </Input>
+
+                                            <Label text="{i18n>siparisVerenNo}"/>
+                                            <Link
+                                                text="{ path: 'dealerModel>/Header/SoldToPartner', formatter: '.formatter.removeLeadingZeros' }"
+                                                press=".onCustomerLinkPress"
+                                                tooltip="Müşteri kartını görüntüle"/>
+
+                                            <Label text="{i18n>descriptionField}"/>
+                                            <Input
+                                                id="idInputDescription"
+                                                value="{dealerModel>/Header/Description}"
+                                                editable="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'DESCRIPTION'}], formatter: '.formatter.editableFormat'}"
+                                                maxLength="40"
+                                                width="100%"/>
+
+                                            <Label text="{i18n>siparisVerenAdresi}"/>
+                                            <ComboBox
+                                                id="idSelectSoldToPartyAddr"
+                                                items="{SoldToPartyAddresses>/}"
+                                                selectedKey="{dealerModel>/Header/SoldToAddrNr}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'SOLD_TO_PARTY_ADDR'}], formatter: '.formatter.editableFormat'}"
+                                                width="100%">
+                                                <core:Item key="{SoldToPartyAddresses>Key}" text="{SoldToPartyAddresses>Value}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>contactPerson}"/>
+                                            <ComboBox
+                                                id="contactPersonSelect"
+                                                selectedKey="{dealerModel>/Header/ConpPartner}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'CONTACT_PERSON'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/ContactPersonList}"
+                                                width="100%">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>segment}" required="{dealerModel>/formEditable}"/>
+                                            <ComboBox
+                                                id="segmentSelect"
+                                                selectedKey="{dealerModel>/Header/Segment}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'SEGMENT'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/SegmentList}"
+                                                selectionChange="onSegmentChange"
+                                                width="100%"
+                                                required="true">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>subsegment}" required="{dealerModel>/formEditable}"/>
+                                            <ComboBox
+                                                id="subsegmentSelect"
+                                                selectedKey="{dealerModel>/Header/SubSegment}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'SUBSEGMENT'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/SubsegmentList}"
+                                                width="100%"
+                                                required="true">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>sourceField}" required="{dealerModel>/formEditable}"/>
+                                            <ComboBox
+                                                id="sourceSelect"
+                                                selectedKey="{dealerModel>/Header/Source}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'SOURCE'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/SourceList}"
+                                                width="100%"
+                                                required="true">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>priorityField}"/>
+                                            <ComboBox
+                                                id="prioritySelect"
+                                                selectedKey="{dealerModel>/Header/Priority}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'PRIORITY'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/PriorityList}"
+                                                width="100%">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>paymentTerms}" required="{dealerModel>/formEditable}"/>
+                                            <ComboBox
+                                                id="paymentTermsSelect"
+                                                selectedKey="{dealerModel>/Header/Pmnttrms}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'PMNTTRMS'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/PaymentTermsList}"
+                                                width="100%"
+                                                required="true">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>outputPaymentTerms}"/>
+                                            <ComboBox
+                                                id="outputPaymentTermsSelect"
+                                                selectedKey="{dealerModel>/Header/FpaymentTerm}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'FPAYMENT_TERM'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/OutputPaymentTermsList}"
+                                                width="100%">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <!-- Direct Delivery Checkbox -->
+                                            <Label text="{i18n>directDelivery}" visible="{detailView>/y103FieldsVisible}"/>
+                                            <CheckBox
+                                                id="idDirectDeliveryCheckBox"
+                                                visible="{detailView>/y103FieldsVisible}"
+                                                selected="{path: 'dealerModel>/Header/DirectDelivery', formatter: '.formatter.stringToBoolean'}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'DIRECT_DELIVERY'}], formatter: '.formatter.editableFormat'}"/>
+
+                                            <!-- Urgent Order Checkbox -->
+                                            <Label text="{i18n>urgentOrder}" visible="{detailView>/y103FieldsVisible}"/>
+                                            <CheckBox
+                                                id="idUrgentOrderCheckBox"
+                                                visible="{detailView>/y103FieldsVisible}"
+                                                selected="{path: 'dealerModel>/Header/UrgentOrder', formatter: '.formatter.stringToBoolean'}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'URGENT_ORDER'}], formatter: '.formatter.editableFormat'}"/>
+
+
+                                            <!-- Warehouse Delivery Method -->
+                                            <Label text="{i18n>vhDlvMethod}" visible="{detailView>/y103FieldsVisible}"/>
+                                            <ComboBox
+                                                id="idVhDlvMethodListComboBox"
+                                                visible="{detailView>/y103FieldsVisible}"
+                                                selectedKey="{dealerModel>/Header/VhDlvMethod}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'VH_DLV_METHOD'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/VhDlvMethodList}"
+                                                width="100%">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <!-- Shipment Method -->
+                                            <Label text="{i18n>shipmentMethod}" visible="{detailView>/y103FieldsVisible}"/>
+                                            <ComboBox
+                                                id="idShipmentMethodListComboBox"
+                                                visible="{detailView>/y103FieldsVisible}"
+                                                selectedKey="{dealerModel>/Header/ShipmentMethod}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'SHIPMENT_METHOD'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/ShipmentMethodList}"
+                                                width="100%">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+
+                                            <core:Title text="{i18n>otherInformation}"/>
+
+                                            <Label text="{i18n>statusField}" required="{dealerModel>/formEditable}"/>
+                                            <ComboBox
+                                                id="statusSelect"
+                                                selectedKey="{dealerModel>/Header/Status}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'STATUS'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/StatusList}"
+                                                width="100%"
+                                                required="true">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                             <Label text="{i18n>validFromDate}" required="{dealerModel>/formEditable}"/>
+                                            <DatePicker
+                                                id="idValidFromDate"
+                                                value="{
+                                                    path: 'dealerModel>/Header/ValidFromDate',
+                                                    type: 'sap.ui.model.type.Date',
+                                                    formatOptions: { pattern: 'dd.MM.yyyy', UTC: true }
+                                                }"
+                                                displayFormat="dd.MM.yyyy"
+                                                valueFormat="yyyy-MM-dd"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'VALID_FROM_DATE'}], formatter: '.formatter.editableFormat'}"
+                                                width="100%"
+                                                required="true"/>
+
+                                            <Label text="{i18n>validToDate}" required="{dealerModel>/formEditable}"/>
+                                            <DatePicker
+                                                id="idValidToDate"
+                                                value="{
+                                                    path: 'dealerModel>/Header/ValidToDate',
+                                                    type: 'sap.ui.model.type.Date',
+                                                    formatOptions: { pattern: 'dd.MM.yyyy', UTC: true }
+                                                }"
+                                                displayFormat="dd.MM.yyyy"
+                                                valueFormat="yyyy-MM-dd"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'VALID_TO_DATE'}], formatter: '.formatter.editableFormat'}"
+                                                width="100%"
+                                                required="true"/>
+
+                                                <Label text="{i18n>customerNeedByDate}" required="{dealerModel>/formEditable}"/>
+                                            <DatePicker
+                                                id="idCustomerNeedByDate"
+                                                value="{
+                                                    path: 'dealerModel>/Header/Zneedbydate',
+                                                    type: 'sap.ui.model.type.Date',
+                                                    formatOptions: { pattern: 'dd.MM.yyyy', UTC: true }
+                                                }"
+                                                displayFormat="dd.MM.yyyy"
+                                                valueFormat="yyyy-MM-dd"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'ZNEED_BY_DATE'}], formatter: '.formatter.editableFormat'}"
+                                                width="100%"
+                                                required="true"/>
+
+                                            <Label text="{i18n>priceDate}" required="{dealerModel>/formEditable}"/>
+                                            <DatePicker
+                                                id="idPriceDate"
+                                                value="{
+                                                    path: 'dealerModel>/Header/PriceDate',
+                                                    type: 'sap.ui.model.type.Date',
+                                                    formatOptions: { pattern: 'dd.MM.yyyy', UTC: true }
+                                                }"
+                                                displayFormat="dd.MM.yyyy"
+                                                valueFormat="yyyy-MM-dd"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'PRICE_DATE'}], formatter: '.formatter.editableFormat'}"
+                                                width="100%"
+                                                required="true"/>
+
+                                                <Label text="{i18n>discountCoin}"/>
+                                            <Input
+                                                id="idDiscountCoin"
+                                                value="{
+                                                    path: 'dealerModel>/Header/DiscountCoin',
+                                                    type: 'sap.ui.model.type.Integer',
+                                                    constraints: {
+                                                        minimum: 0,
+                                                        maximum: 100
+                                                    }
+                                                }"
+                                                editable="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'DISCOUNT_COIN'}], formatter: '.formatter.editableFormat'}"
+                                                maxLength="3"
+                                                width="5rem"
+                                                placeholder="0-100"/>
+
+                                            <Label text="{i18n>currencyField}" required="{dealerModel>/formEditable}"/>
+                                            <ComboBox
+                                                id="currencyComboBox"
+                                                selectedKey="{dealerModel>/Header/Currency}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'CURRENCY'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/CurrencyList}"
+                                                width="100%"
+                                                required="true">
+                                                <core:Item key="{dealerModel>Key}" text="{dealerModel>Value}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>netValueField}"/>
+                                            <HBox>
+                                                <Text
+                                                    id="idNetValue"
+                                                    text="{
+                                                        path: 'dealerModel>/Header/NetValue',
+                                                        formatter: '.formatter.formatAmountOnly'
+                                                    }"
+                                                    class="fontBold sapUiTinyMarginEnd"/>
+                                                <Text
+                                                    text="{dealerModel>/Header/Currency}"/>
+                                            </HBox>
+
+                                            <Label text="{i18n>taxAmount}"/>
+                                            <HBox>
+                                                <Text
+                                                    id="idTaxAmount"
+                                                    text="{
+                                                        path: 'dealerModel>/Header/TaxAmount',
+                                                        formatter: '.formatter.formatAmountOnly'
+                                                    }"
+                                                    class="fontBold sapUiTinyMarginEnd"/>
+                                                <Text
+                                                    text="{dealerModel>/Header/Currency}"/>
+                                            </HBox>
+
+                                            <Label text="{i18n>grossValue}"/>
+                                            <HBox>
+                                                <Text
+                                                    id="idGrossValue"
+                                                    text="{
+                                                        path: 'dealerModel>/Header/GrossValue',
+                                                        formatter: '.formatter.formatAmountOnly'
+                                                    }"
+                                                    class="fontBold sapUiTinyMarginEnd"/>
+                                                <Text
+                                                    text="{dealerModel>/Header/Currency}"/>
+                                            </HBox>
+
+                                            <Label text="{i18n>exchangeRate}"/>
+                                            <Text
+                                                id="idExchgRate"
+                                                text="{
+                                                    path: 'dealerModel>/Header/ExchgRate'
+                                                }"
+                                                width="100%"/>
+
+                                            <Label text="{i18n>headNote}"/>
+                                            <TextArea
+                                                id="idHeadNote"
+                                                value="{dealerModel>/Header/HeadNote}"
+                                                rows="3"
+                                                maxLength="200"
+                                                growing="true"
+                                                growingMaxLines="5"
+                                                editable="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'HEAD_NOTE'}], formatter: '.formatter.editableFormat'}"
+                                                width="100%"/>
+
+                                            <core:Title text="{i18n>referenceObjects}"/>
+
+                                            <Label text="{i18n>equiSernr}"/>
+                                            <ComboBox
+                                                id="equiSernrCombo"
+                                                selectedKey="{dealerModel>/Header/EquiSernr}"
+                                                enabled="{parts: [{path: 'dealerModel>/formEditable'}, {value: 'EQUI_SERNR'}], formatter: '.formatter.editableFormat'}"
+                                                items="{dealerModel>/EquiSernrList}"
+                                                selectionChange=".onEquiSernrChange"
+                                                width="100%">
+                                                <core:Item key="{dealerModel>EquiSernr}" text="{dealerModel>EquiSernr} - {dealerModel>EquiModel}"/>
+                                            </ComboBox>
+
+                                            <Label text="{i18n>equiModel}"/>
+                                            <Input
+                                                id="equiModelInput"
+                                                value="{dealerModel>/Header/EquiModel}"
+                                                editable="false"
+                                                width="100%"/>
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </u:blocks>
+                            </u:ObjectPageSubSection>
+                        </u:subSections>
+                    </u:ObjectPageSection>
+
+                    <!-- Kalemler (Items) -->
+                    <u:ObjectPageSection title="{i18n>itemsTitle}" titleUppercase="false">
+                        <u:subSections>
+                            <u:ObjectPageSubSection>
+                                <u:blocks>
+                                    <core:Fragment fragmentName="com.borusan.ascSpQuotation.fragments.ItemsFragment" type="XML"/>
+                                </u:blocks>
+                            </u:ObjectPageSubSection>
+                        </u:subSections>
+                    </u:ObjectPageSection>
+
+                    <!-- Organizasyon Detayları -->
+                    <u:ObjectPageSection title="{i18n>organisationDetails}" titleUppercase="false">
+                        <u:subSections>
+                            <u:ObjectPageSubSection>
+                                <u:blocks>
+                                    <l:Grid defaultSpan="XL6 L12 M12 S12">
+                                        <l:content>
+                                            <core:Fragment fragmentName="com.borusan.ascSpQuotation.fragments.OrgFragment" type="XML"/>
+                                            <core:Fragment fragmentName="com.borusan.ascSpQuotation.fragments.PartnersFragment" type="XML"/>
+                                        </l:content>
+                                    </l:Grid>
+                                </u:blocks>
+                            </u:ObjectPageSubSection>
+                        </u:subSections>
+                    </u:ObjectPageSection>
+
+                    <!-- Belge Akışı (DocDFlow) -->
+                    <u:ObjectPageSection title="{i18n>docDFlow}" titleUppercase="false">
+                        <u:subSections>
+                            <u:ObjectPageSubSection>
+                                <u:blocks>
+                                     <core:Fragment fragmentName="com.borusan.ascSpQuotation.fragments.DocDFlowFragment" type="XML"/>
+                                </u:blocks>
+                            </u:ObjectPageSubSection>
+                        </u:subSections>
+                    </u:ObjectPageSection>
+
+                    <!-- Parçam Nerede (Where Is My Part) -->
+                    <u:ObjectPageSection 
+                        title="{i18n>whereIsMyPart}" 
+                        titleUppercase="false">
+                        <u:subSections>
+                            <u:ObjectPageSubSection>
+                                <u:blocks>
+                                     <core:Fragment fragmentName="com.borusan.ascSpQuotation.fragments.WhereIsMyPartFragment" type="XML"/>
+                                </u:blocks>
+                            </u:ObjectPageSubSection>
+                        </u:subSections>
+                    </u:ObjectPageSection>
+
+                    <!-- Ekler (Attachments) -->
+                    <u:ObjectPageSection title="{i18n>attachments}" titleUppercase="false">
+                        <u:subSections>
+                            <u:ObjectPageSubSection>
+                                <u:blocks>
+                                     <core:Fragment fragmentName="com.borusan.ascSpQuotation.fragments.AttachmentsFragment" type="XML"/>
+                                </u:blocks>
+                            </u:ObjectPageSubSection>
+                        </u:subSections>
+                    </u:ObjectPageSection>
+
+
+                </u:sections>
+            </u:ObjectPageLayout>
+        </content>
+    </Page>
+
+</mvc:View>

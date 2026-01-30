@@ -1,0 +1,51 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <VBox class="sapUiSmallMargin">
+        <Toolbar>
+            <Title text="{i18n>docDFlow}" level="H4"/>
+            <ToolbarSpacer/>
+        </Toolbar>
+        <Table
+            id="docDFlowTable"
+            items="{dealerModel>/DocDFlowList}"
+            growing="true"
+            growingThreshold="10"
+            noDataText="{i18n>noDocDFlowText}">
+            <columns>
+                <Column width="12%">
+                    <Text text="{i18n>docDFlowRefObjectId}"/>
+                </Column>
+                <Column width="12%">
+                    <Text text="{i18n>docDFlowRefObjectType}"/>
+                </Column>
+                <Column>
+                    <Text text="{i18n>docDFlowRefDescription}"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="{i18n>docDFlowRefProcessType}"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="{i18n>docDFlowRoleType}"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="{i18n>docDFlowDate}"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{dealerModel>RefObjectId}"/>
+                        <Text text="{dealerModel>RefObjectTypeDesc} ({dealerModel>RefObjectType})"/>
+                        <Text text="{dealerModel>RefDescription}" wrapping="true"/>
+                        <Text text="{dealerModel>RefProcessTypeDesc} ({dealerModel>RefProcessType})"/>
+                        <Text text="{dealerModel>RoleTypeDesc} ({dealerModel>RoleType})"/>
+                        <Text text="{
+                            path: 'dealerModel>Date',
+                            type: 'sap.ui.model.type.Date',
+                            formatOptions: { style: 'medium' }
+                        }"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</core:FragmentDefinition>

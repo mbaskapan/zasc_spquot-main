@@ -1,0 +1,59 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        id="productDialog"
+        title="{i18n>productSearchTitle}"
+        contentWidth="60%"
+        contentHeight="50%"
+        resizable="true"
+        draggable="true">
+        <customHeader>
+            <Bar>
+                <contentMiddle>
+                    <Title text="{i18n>productSearchTitle}"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <subHeader>
+            <Toolbar>
+                <SearchField
+                    id="productSearchField"
+                    width="100%"
+                    placeholder="{i18n>searchPlaceholder}"
+                    search="onProductSearch"/>
+            </Toolbar>
+        </subHeader>
+        <content>
+            <Table
+                id="productTable"
+                mode="SingleSelectMaster"
+                selectionChange="onProductItemSelect"
+                items="{ProductList>/}"
+                growing="true"
+                growingThreshold="50">
+                <columns>
+                    <Column width="20%">
+                        <Text text="{i18n>productId}"/>
+                    </Column>
+                    <Column width="80%">
+                        <Text text="{i18n>productDesc}"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active">
+                        <cells>
+                            <Text text="{ProductList>Key}"/>
+                            <Text text="{ProductList>Value}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <beginButton>
+            <Button
+                text="{i18n>cancel}"
+                press="onProductDialogCancel"/>
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>

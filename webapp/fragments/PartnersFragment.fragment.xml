@@ -1,0 +1,72 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Table
+    id="idQuotationPartnersTable"
+    items="{dealerModel>/PartnerList}"
+    mode="{= ${dealerModel>/formEditable} ? 'MultiSelect' : 'None' }">
+        <headerToolbar>
+          <Toolbar>
+            <Title text="{i18n>partnersTableTitle}"/>
+            <ToolbarSpacer/>
+            <Button
+              icon="sap-icon://delete"
+              press="onPressDeletePartner"
+              tooltip="{i18n>partnersTooltipDelete}"
+              text="{i18n>delete}"
+              enabled="{dealerModel>/formEditable}"/>
+            <Button
+              icon="sap-icon://add"
+              press="onPressAddPartner"
+              tooltip="{i18n>partnersTooltipAdd}"
+              text="{i18n>add}"
+              enabled="{dealerModel>/formEditable}"/>
+          </Toolbar>
+        </headerToolbar>
+        <columns>
+          <Column width="12rem">
+            <Text text="{i18n>partnersPartnerFct}"/>
+          </Column>
+          <Column width="8rem">
+            <Text text="{i18n>partnersPartnerNo}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>partnersName}"/>
+          </Column>
+          <Column>
+            <Text text="{i18n>partnersAddress}"/>
+          </Column>
+        </columns>
+        <items>
+          <ColumnListItem vAlign="Middle">
+            <cells>
+              <!-- Muhatap İşlevi -->
+              <ComboBox
+                selectedKey="{dealerModel>PartnerFct}"
+                items="{path:'optionsModel>/PartnerFctList', templateShareable:true}"
+                selectionChange="onPartnerFctChange"
+                editable="{= ${dealerModel>/formEditable} &amp;&amp; ${dealerModel>PartnerFct} !== '00000015' &amp;&amp; ${dealerModel>PartnerFct} !== '00000001' }">
+                <items>
+                  <core:Item key="{optionsModel>Key}" text="{optionsModel>Value}"/>
+                </items>
+              </ComboBox>
+
+              <!-- Muhatap Tanıtıcısı -->
+              <Text text="{dealerModel>PartnerNo}"/>
+
+              <!-- Ad (Search Help) -->
+              <Input
+                required="true"
+                valueHelpOnly="true"
+                showValueHelp="true"
+                value="{dealerModel>Name}"
+                valueHelpRequest="onSearchHelpBupa"
+                editable="{dealerModel>/formEditable}"/>
+
+              <!-- Adres -->
+              <Text text="{dealerModel>Street} {dealerModel>District} {dealerModel>City}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+  </Table>
+</core:FragmentDefinition>
+
+

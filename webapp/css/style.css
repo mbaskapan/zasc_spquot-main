@@ -1,0 +1,97 @@
+/* .sapFDynamicPageContent, .sapFDynamicPageContentFitContainer {
+    padding: 0rem 0rem 0 0rem;
+} */
+.sapMITBFilter .sapMITBText {
+    width: 7rem !important;
+    line-height: .875rem;
+    padding: 0.375rem 0 0;
+    position: relative;
+    color: #6a6d70;
+    text-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.sapMITBTab {
+    width: 7rem !important;
+    display: block;
+}
+.fontBold{
+    font-weight: bold;
+}
+.sapMOHBottomRow {
+    margin-top: 0rem !important;
+    font-size: .875rem;
+}
+html .sapUiContainer-Narrow .sapMOH, html.sap-desktop.sapUiMedia-Std-Phone .sapMOH, html.sap-phone .sapMOH {
+    padding: 0rem 1rem;
+}
+/* .sapUiBlockLayoutSizeL:not(.sapUiBlockLayoutKeepFontSize) .sapUiBlockCellContent {
+    padding: 0rem 3rem;
+    font-size: 1rem;
+}
+ @media only screen {
+    .sapSuiteHBMC.sapSuiteHBMCSizeAuto, .sapSuiteHBMC.sapSuiteHBMCSizeS {
+        height: 3.5rem;
+        width: 8.25rem;
+        margin-top: 25px;
+    }
+} */
+
+.sapMOH {
+    padding: 0rem;
+}
+.sapFDynamicPage-Std-Tablet .sapFDynamicPageContent, .sapFDynamicPage-Std-Tablet .sapFDynamicPageContentFitContainer {
+    padding: 0.5rem 0rem 0 0rem;
+}
+.sapFDynamicPageContent, .sapFDynamicPageContentFitContainer {
+
+    position: relative;
+    
+    padding: 0 0 0 0;
+    
+    }
+.sapUiBlockLayoutSizeL:not(.sapUiBlockLayoutKeepFontSize) .sapUiBlockCellContent {
+        padding: 0rem 3rem;
+        font-size: 1rem;
+    }
+
+    .harveyBallNoZero .sapSuiteHBMCTotalContainer {
+        display: none !important;
+    }
+
+    .harveyBallNoZeroAdet .sapSuiteHBMCTotalContainer {
+        display: none !important;
+    }
+    .textTutarNoVisible {
+        display: none;
+    }
+    .textAdetNoVisible {
+        display: none;
+    }
+    .customLabel {
+        padding: 10px !important;
+      }
+
+      .customRedBoldText {
+        color: red;
+        font-weight: bold;
+    }
+
+    .customGreenBoldText {
+        color: green;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    .customRedBoldText {
+        color: #b00;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    .customMarginBegin {
+        margin-left: 2px;
+    }
+    .textFontSizeSmall {
+        font-size: 12px;
+    }
+    

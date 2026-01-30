@@ -1,0 +1,258 @@
+<core:FragmentDefinition 
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core">
+    <VBox>
+        <ScrollContainer width="100%" horizontal="true">
+            <!-- Items Table -->
+            <Table 
+                id="idQuotationItemsTable" 
+                class="tableInput"
+                items="{dealerModel>/Items}"
+                mode="{= ${dealerModel>/formEditable} ? 'MultiSelect' : 'None' }">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>itemsTableTitle}"/>
+                        <ToolbarSpacer/>
+                        <Button 
+                            icon="sap-icon://delete" 
+                            press="onDeleteButtonPress" 
+                            tooltip="{i18n>deleteItem}" 
+                            text="{i18n>delete}"
+                            enabled="{dealerModel>/formEditable}"/>
+                        <Button 
+                            icon="sap-icon://add" 
+                            press="onAddButtonPress"
+                            tooltip="{i18n>addItem}"
+                            text="{i18n>add}"
+                            enabled="{dealerModel>/formEditable}"/>
+                         <!-- ZYPS_TALEP_IMPLEMENTATION START -->
+                        <Button 
+                            id="idTalepButton"
+                            icon="sap-icon://cart" 
+                            press="onTalepButtonPress"
+                            text="Talep"
+                            enabled="true"
+                            visible="{= ${dealerModel>/Header/ProcessType} === 'ZYPS' }"/>
+                        <!-- ZYPS_TALEP_IMPLEMENTATION END -->
+                        <Button 
+                            icon="sap-icon://excel-attachment" 
+                            press="onButtonExportPress" 
+                            tooltip="{i18n>exportToExcel}"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <!-- Kalem No -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="5rem" hAlign="Center">
+                        <Text text="{i18n>itemNo}"/>
+                    </Column>
+                    <!-- Üst Kalem No -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="6rem" hAlign="Center">
+                        <Text text="{i18n>parentItemNo}"/>
+                    </Column>
+                    <!-- Parça no (Ürün) / ProductId -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="8rem" hAlign="Left">
+                        <Text text="{i18n>productId}"/>
+                    </Column>
+                    <!-- Kategori -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="9rem" hAlign="Left">
+                        <Text text="{i18n>categoryText}"/>
+                    </Column>
+                    <!-- Alternatif -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="5rem" hAlign="Left">
+                        <Text text="{i18n>alternative}"/>
+                    </Column>
+
+                    <!-- Parça Adı (Malzeme Tanımı) -->
+                    <Column minScreenWidth="6rem" demandPopin="true" width="6rem" hAlign="Left">
+                        <Text text="{i18n>productDesc}"/>
+                    </Column>
+                    <!-- Miktar -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="6rem" hAlign="Right">
+                        <Text text="{i18n>quantity}"/>
+                    </Column>
+                    <!-- Ölçü Birimi -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="4rem" hAlign="Center">
+                        <Text text="{i18n>unit}"/>
+                    </Column>
+                    <!-- Birim Fiyat -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="7rem" hAlign="Right">
+                        <Text text="{i18n>netPrice}"/>
+                    </Column>
+                    <!-- Net Değer -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="6rem" hAlign="Right">
+                        <Text text="{i18n>itemNetValue}"/>
+                    </Column>
+                    <!-- Para Birimi -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="4rem" hAlign="Center">
+                        <Text text="{i18n>currencyField}"/>
+                    </Column>
+                    <!-- Kalem İndirimi (%) -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="5rem" hAlign="Right">
+                        <Text text="{i18n>discPercent}"/>
+                    </Column>
+                    <!-- CAT Belçika / Non CAT (PurchType1) -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="7rem" hAlign="Center">
+                        <Text text="{i18n>purchType1}"/>
+                    </Column>
+                    <!-- ABD - Diğer (PurchType2) -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="7rem" hAlign="Center">
+                        <Text text="{i18n>purchType2}"/>
+                    </Column>
+                    <!-- Navlun (FreightValue) -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="4rem" hAlign="Left">
+                        <Text text="{i18n>freightValue}"/>
+                    </Column>
+                    <!-- Manuel Fiyat (NetValueMan) -->
+                    <Column minScreenWidth="Medium" demandPopin="true" width="7rem" hAlign="Left">
+                        <Text text="{i18n>custAmount}"/>
+                    </Column>
+                    <!-- Bayi Stok Sayısı -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="4rem" hAlign="Right" visible="{= ${dealerModel>/Header/ProcessType} !== 'Y103' }">
+                        <Text text="{i18n>zzquantity}"/>
+                    </Column>
+                    <!-- Rezerv Sayısı -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="4rem" hAlign="Right" visible="{= ${dealerModel>/Header/ProcessType} !== 'Y103' }">
+                        <Text text="{i18n>zzrsvQuantity}"/>
+                    </Column>
+                    <!-- Own Stock -->
+                    <Column minScreenWidth="Medium" demandPopin="false" width="4rem" hAlign="Right" visible="{= ${dealerModel>/Header/ProcessType} !== 'Y103' }">
+                        <Text text="{i18n>ownStock}"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem vAlign="Middle" type="Active" press="onItemPress">
+                        <cells>
+                            <!-- Kalem No -->
+                            <Input 
+                                value="{ path: 'dealerModel>ItemNo', formatter: '.formatter.removeLeadingZeros' }" 
+                                editable="{dealerModel>/formEditable}" 
+                                textAlign="Center"
+                                maxLength="10"/>
+                            <!-- Üst Kalem No -->
+                            <Input 
+                                value="{ path: 'dealerModel>ParentItemNo', formatter: '.formatter.formatParentItemNo' }" 
+                                editable="{dealerModel>/formEditable}"
+                                textAlign="Center"
+                                maxLength="10"/>
+                            <!-- Ürün / ProductId -->
+                            <Input 
+                                id="productInput" 
+                                type="Text" 
+                                value="{dealerModel>ProductId}"
+                                editable="{dealerModel>/formEditable}"
+                                showValueHelp="true"
+                                valueHelpRequest="onProductIdValueHelpRequest"
+                                change="onProductIdChange"
+                                showSuggestion="true" 
+                                suggest="handleProductSuggest" 
+                                maxSuggestionWidth="50%" 
+                                startSuggestion="3"
+                                suggestionItems="{ path: 'optionsModel>/ProductSuggest', templateShareable: true }" 
+                                filterSuggests="false"
+                                maxLength="18">
+                                <suggestionItems>
+                                    <core:ListItem text="{optionsModel>Key}" additionalText="{optionsModel>Value}"/>
+                                </suggestionItems>
+                            </Input>
+                            <!-- Kategori -->
+                            <Text 
+                                text="{dealerModel>CategoryText}" 
+                                wrapping="false"/>
+                            <!-- Alternatif -->
+                            <Text 
+                                text="{dealerModel>Alternative}" 
+                                wrapping="false"/>
+
+                            <!-- Ürün Adı (Malzeme Tanımı) -->
+                            <Text 
+                                text="{dealerModel>ProductDesc}"/>
+                            <!-- Miktar -->
+                            <Input 
+                                value="{ path: 'dealerModel>Quantity', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 3 }}"
+                                editable="{dealerModel>/formEditable}"
+                                change="onCalculateTotalPrice" 
+                                textAlign="Right"/>
+                            <!-- Ölçü Birimi -->
+                            <VBox alignItems="Center" justifyContent="Center">
+                                <Text 
+                                    text="{dealerModel>UnitDesc}" 
+                                    wrapping="false" 
+                                    textAlign="Center"
+                                    visible="{= !${dealerModel>/formEditable} }"/>
+                                <Input 
+                                    value="{dealerModel>UnitDesc}" 
+                                    editable="false"
+                                    textAlign="Center"
+                                    visible="{dealerModel>/formEditable}"/>
+                            </VBox>
+                            <!-- Birim Fiyat -->
+                            <Input 
+                                value="{ path: 'dealerModel>NetPrice', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 3 }}"
+                                editable="{dealerModel>/formEditable}" 
+                                change="onCalculateTotalPrice" 
+                                textAlign="Right"
+                                class="currency"/>
+                            <!-- Net Değer -->
+                            <Text 
+                                text="{ path: 'dealerModel>NetValue', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 3 }}"
+                                class="currency"/>
+                            <!-- Para Birimi -->
+                            <Text 
+                                text="{dealerModel>Currency}" 
+                                wrapping="false" 
+                                textAlign="Center"/>
+                            <!-- Kalem İndirimi (%) -->
+                            <Input 
+                                value="{ path: 'dealerModel>DiscPercent', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 3 }}"
+                                editable="{dealerModel>/formEditable}" 
+                                change="onCalculateTotalPrice" 
+                                textAlign="Right"/>
+                            <!-- CAT Belçika / Non CAT (PurchType1) -->
+                            <ComboBox 
+                                selectedKey="{dealerModel>PurchType1}" 
+                                editable="{dealerModel>/formEditable}"
+                                items="{ path: 'optionsModel>/PurchType1List' }">
+                                <items>
+                                    <core:Item key="{optionsModel>Key}" text="{optionsModel>Value}"/>
+                                </items>
+                            </ComboBox>
+                            <!-- ABD - Diğer (PurchType2) -->
+                            <ComboBox 
+                                selectedKey="{dealerModel>PurchType2}" 
+                                editable="{dealerModel>/formEditable}"
+                                items="{ path: 'optionsModel>/PurchType2List' }">
+                                <items>
+                                    <core:Item key="{optionsModel>Key}" text="{optionsModel>Value}"/>
+                                </items>
+                            </ComboBox>
+                            <!-- Navlun (FreightValue) -->
+                            <Text 
+                                text="{ path: 'dealerModel>FreightValue', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 2 }}"
+                                wrapping="false" 
+                                textAlign="Right"/>
+                            <!-- Manuel Fiyat (NetValueMan) -->
+                            <Input 
+                                value="{ path: 'dealerModel>CustAmount', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 2 } }"
+                                editable="{dealerModel>/formEditable}"
+                                textAlign="Right"
+                                class="currency"/>
+                            <!-- Bayi Stok Sayısı -->
+                            <Text 
+                                text="{ path: 'dealerModel>Zzquantity', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 0 }}" 
+                                textAlign="Right"/>
+                            <!-- Rezerv Sayısı -->
+                            <Text 
+                                text="{ path: 'dealerModel>ZzrsvQuantity', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 0 }}" 
+                                textAlign="Right"/>
+                            <!-- Own Stock -->
+                            <Input 
+                                value="{ path: 'dealerModel>Zzafld0002k1', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 0 }}"
+                                editable="{dealerModel>/formEditable}"
+                                textAlign="Right"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </ScrollContainer>
+    </VBox>
+</core:FragmentDefinition>

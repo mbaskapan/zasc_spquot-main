@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <VBox class="sapUiSmallMargin">
+        <Toolbar>
+            <Title text="{i18n>attachments}" level="H4"/>
+            <ToolbarSpacer/>
+        </Toolbar>
+        <Table
+            id="attachmentsTable"
+            items="{dealerModel>/AttachmentsList}"
+            growing="true"
+            growingThreshold="10"
+            noDataText="{i18n>noAttachmentsText}">
+            <columns>
+                <Column width="25%">
+                    <Text text="{i18n>attachmentName}"/>
+                </Column>
+                <Column>
+                    <Text text="{i18n>attachmentDescription}"/>
+                </Column>
+                <Column width="15%">
+                    <Text text="{i18n>attachmentPath}"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="{i18n>attachmentLink}"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{dealerModel>Name}"/>
+                        <Text text="{dealerModel>Description}" wrapping="true"/>
+                        <Text text="{dealerModel>Path}"/>
+                        <Link 
+                            text="{= ${dealerModel>Url} ? 'Aç' : '' }" 
+                            href="{dealerModel>Url}" 
+                            target="_blank"
+                            visible="{= !!${dealerModel>Url} }"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</core:FragmentDefinition>

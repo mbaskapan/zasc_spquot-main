@@ -1,0 +1,137 @@
+<mvc:View controllerName="com.borusan.ascSpQuotation.controller.List"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="listPage"
+        showHeader="true"
+        title="{listView>/title}">
+        <subHeader>
+            <Toolbar>
+            <Button icon="sap-icon://nav-back" press="onNavBack" />
+                <ToolbarSpacer/>
+                <Button id="btnNewDocument" text="{listView>/newButtonText}" icon="sap-icon://add" type="Emphasized" press="showNewDocument" visible="true"/>
+            </Toolbar>
+        </subHeader>
+
+        <content>
+            <fb:FilterBar
+                id="idFilterBar"
+                search="onFilterBarSearch"
+                clear="onFilterBarClear"
+                useToolbar="false"
+                showClearButton="true"
+                showRestoreButton="false"
+                showGoButton="false"
+                filterBarExpanded="true">
+                <fb:filterItems>
+                    <fb:FilterItem name="ObjectId" label="{i18n>objectIdColumn}">
+                        <fb:control>
+                            <Input id="filterObjectId" submit="fireFilterBarSearch" placeholder="{i18n>objectIdColumn}"/>
+                        </fb:control>
+                    </fb:FilterItem>
+                    <fb:FilterItem name="ProcessType" label="{i18n>processTypeFilter}">
+                        <fb:control>
+                            <MultiComboBox id="filterProcessType" selectionChange="onProcessTypeFilterChange" items="{processTypeModel>/}">
+                                <core:Item key="{processTypeModel>Key}" text="{processTypeModel>Value}"/>
+                            </MultiComboBox>
+                        </fb:control>
+                    </fb:FilterItem>
+                    <fb:FilterItem name="SoldToParty" label="{i18n>soldToParty}">
+                        <fb:control>
+                            <Input
+                                id="filterSoldToParty"
+                                placeholder="{i18n>smartSearch}"
+                                value="{filterModel>/SoldToPartnerName}"
+                                showSuggestion="true"
+                                suggest="onSoldToPartySuggest"
+                                change="onSoldToPartyChange"
+                                submit="onSoldToPartySubmit"
+                                maxSuggestionWidth="50%"
+                                suggestionItems="{ path: 'filterSoldToPartySuggest>/', templateShareable: true }"
+                                filterSuggests="false"
+                                suggestionItemSelected="onSoldToPartySelect">
+                                <suggestionItems>
+                                    <core:ListItem
+                                        text="{= !! ${filterSoldToPartySuggest>Fullname} ? ${filterSoldToPartySuggest>Fullname} : ${filterSoldToPartySuggest>Name1} }"
+                                        additionalText="{filterSoldToPartySuggest>Partner}"
+                                        key="{filterSoldToPartySuggest>Partner}"/>
+                                </suggestionItems>
+                            </Input>
+                        </fb:control>
+                    </fb:FilterItem>
+                    <fb:FilterItem name="UserStatus" label="{i18n>userStatusColumn}">
+                        <fb:control>
+                            <ComboBox id="filterUserStatus" selectionChange="fireFilterBarSearch" items="{statusListModel>/}">
+                                <core:Item key="{statusListModel>Key}" text="{statusListModel>Value}"/>
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterItem>
+                    <fb:FilterItem name="CreatedBy" label="{i18n>createdBy}">
+                        <fb:control>
+                            <Input id="filterCreatedBy" submit="fireFilterBarSearch" placeholder="{i18n>createdBy}"/>
+                        </fb:control>
+                    </fb:FilterItem>
+                    <fb:FilterItem name="ValidFrom" label="{i18n>validityRange}">
+                        <fb:control>
+                            <DateRangeSelection id="filterValidFrom" displayFormat="dd.MM.yyyy" change="fireFilterBarSearch"/>
+                        </fb:control>
+                    </fb:FilterItem>
+                </fb:filterItems>
+            </fb:FilterBar>
+
+            <Table
+                id="list"
+                width="100%"
+                items="{path: '/SPQuotationListSet', sorter: { path: 'CreatedAt', descending: true }, parameters: {operationMode: 'Server'}, suspended: true}"
+                busyIndicatorDelay="{listView>/delay}"
+                noDataText="{listView>/noDataText}"
+                mode="None"
+                growing="true"
+                growingScrollToLoad="true"
+                updateFinished=".onUpdateFinished"
+                itemPress=".onSelectionChange">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{listView>/title}" level="H3"/>
+                        <ToolbarSpacer/>
+                        <Button id="exportButton" press=".onExport" icon="sap-icon://excel-attachment" type="Transparent" tooltip="{i18n>exportToExcel}"/>
+                        <Button id="filterButton" press=".onOpenViewSettings" icon="sap-icon://filter" type="Transparent"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column width="8rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>objectIdColumn}" wrapping="true" maxLines="2"/></Column>
+                    <Column width="10rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>processTypeTxtColumn}" wrapping="true" maxLines="2"/></Column>
+                    <Column width="20rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>soldToParty}" wrapping="true" maxLines="2"/></Column>
+                    <Column width="10rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>netValue}" wrapping="true" maxLines="2"/></Column>
+                    <Column width="10rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>userStatusColumn}" wrapping="true" maxLines="2"/></Column>
+                    <Column width="20rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>relatedPerson}" wrapping="true" maxLines="2"/></Column>
+                    <Column width="8rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>validFromDate}" wrapping="true" maxLines="2"/></Column>
+                    <Column width="8rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>validToDate}" wrapping="true" maxLines="2"/></Column>
+                    <Column width="12rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>createdByAtColumn}" wrapping="true" maxLines="2"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" vAlign="Middle">
+                        <cells>
+                            <Text text="{ObjectId}" wrapping="false"/>
+                            <Text text="{ProcessTypeTxt}" maxLines="2" wrapping="true"/>
+                            <Text text="{SoldToPartyList}" maxLines="2" wrapping="true"/>
+                            <ObjectNumber number="{path: 'NetValue', formatter: '.formatter.formatAmountOnly'}" unit="{Currency}"/>
+                            <Text text="{Concatstatuser}" maxLines="2" wrapping="true"/>
+                            <Text text="{ContactPersonList}" maxLines="2" wrapping="true"/>
+                            <Text text="{ path: 'ValidFrom', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium'} }" wrapping="false"/>
+                            <Text text="{ path: 'ValidTo', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium'} }" wrapping="false"/>
+                            <VBox>
+                                <Text text="{CreatedBy}" wrapping="false" class="sapUiTinyMarginBottom"/>
+                                <Text text="{path: 'CreatedAt', formatter: '.formatter.formatCreatedAtDate'}" wrapping="false" class="sapUiTinyMarginTop"/>
+                            </VBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

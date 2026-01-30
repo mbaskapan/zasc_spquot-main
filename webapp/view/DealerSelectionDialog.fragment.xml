@@ -1,0 +1,33 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        id="dealerSelectionDialog"
+        title="{i18n>selectDealer}"
+        contentWidth="40rem">
+        <content>
+            <Table
+                id="dealerTable"
+                mode="SingleSelectLeft"
+                includeItemInSelection="true"
+                items="{Dealers>/}">
+                <columns>
+                    <Column width="10rem"><Text text="{i18n>dealerCodeId}" /></Column>
+                    <Column><Text text="{i18n>dealerName}" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{Dealers>Key}" />
+                            <Text text="{Dealers>Value}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <buttons>
+            <Button text="{i18n>continue}" press="onDealerConfirm" type="Emphasized"/>
+            <Button text="{i18n>cancel}" press="onDealerCancel"/>
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

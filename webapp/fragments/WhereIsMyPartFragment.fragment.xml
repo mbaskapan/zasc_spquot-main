@@ -1,0 +1,147 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table">
+    <t:Table
+        rows="{dealerModel>/SpQuotWhereisPart}"
+        selectionMode="None"
+        visibleRowCount="5"
+        enableColumnReordering="false">
+        <t:columns>
+            <!-- Kalem -->
+            <t:Column width="5rem" hAlign="Center">
+                <Label text="{i18n>itemNo}"/>
+                <t:template>
+                    <Text text="{dealerModel>Posnr}"/>
+                </t:template>
+            </t:Column>
+            <!-- Depo -->
+            <t:Column width="6rem">
+                <Label text="{i18n>depo}"/>
+                <t:template>
+                    <Text text="{dealerModel>Lgort}"/>
+                </t:template>
+            </t:Column>
+            <!-- Depo Adı -->
+             <t:Column width="10rem">
+                <Label text="{i18n>depoName}"/>
+                <t:template>
+                    <Text text="{dealerModel>Lgobe}"/>
+                </t:template>
+            </t:Column>
+             <!-- Durum -->
+             <t:Column width="8rem">
+                <Label text="{i18n>statusField}"/>
+                <t:template>
+                    <Text text="{dealerModel>Status}"/>
+                </t:template>
+            </t:Column>
+             <!-- Planlanan Teslim Tarihi -->
+             <t:Column width="9rem" hAlign="Center">
+                <Label text="{i18n>customerNeedByDate}"/>
+                <t:template>
+                    <Text text="{ path: 'dealerModel>Plntt', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd.MM.yyyy' } }"/>
+                </t:template>
+            </t:Column>
+            <!-- Açık Miktar -->
+             <t:Column width="7rem" hAlign="Right">
+                <Label text="{i18n>openQuantity}"/>
+                <t:template>
+                    <Text text="{dealerModel>Ackmktr}"/>
+                </t:template>
+            </t:Column>
+            <!-- Yoldaki Miktar -->
+             <t:Column width="7rem" hAlign="Right">
+                <Label text="{i18n>transitQuantity}"/>
+                <t:template>
+                    <Text text="{dealerModel>Yolmktr}"/>
+                </t:template>
+            </t:Column>
+             <!-- Gümrükteki Miktar -->
+             <t:Column width="8rem" hAlign="Right">
+                <Label text="{i18n>customsQuantity}"/>
+                <t:template>
+                    <Text text="{dealerModel>Gmrkmktr}"/>
+                </t:template>
+            </t:Column>
+             <!-- Depodaki Miktar -->
+             <t:Column width="8rem" hAlign="Right">
+                <Label text="{i18n>warehouseQuantity}"/>
+                <t:template>
+                    <Text text="{dealerModel>Depomktr}"/>
+                </t:template>
+            </t:Column>
+             <!-- Miktar -->
+             <t:Column width="6rem" hAlign="Right">
+                <Label text="{i18n>quantity}"/>
+                <t:template>
+                    <Text text="{dealerModel>Miktar}"/>
+                </t:template>
+            </t:Column>
+             <!-- Belge No -->
+             <t:Column width="8rem">
+                <Label text="{i18n>docNo}"/>
+                <t:template>
+                    <Text text="{dealerModel>Docno}"/>
+                </t:template>
+            </t:Column>
+             <!-- Temel Ölçü Birimi -->
+             <t:Column width="5rem" hAlign="Center">
+                <Label text="{i18n>unitOfMeasure}"/>
+                <t:template>
+                    <Text text="{dealerModel>Meins}"/>
+                </t:template>
+            </t:Column>
+
+             <!-- Exception Nedeni -->
+             <t:Column width="10rem">
+                <Label text="{i18n>exceptionReason}"/>
+                <t:template>
+                    <Text text="{dealerModel>ZzexpNdn}"/>
+                </t:template>
+            </t:Column>
+             <!-- Silindi -->
+             <t:Column width="5rem" hAlign="Center">
+                <Label text="{i18n>isDeleted}"/>
+                <t:template>
+                     <CheckBox selected="{= ${dealerModel>Xloek} === 'X' }" editable="false"/>
+                </t:template>
+            </t:Column>
+             <!-- Malzeme -->
+             <t:Column width="8rem">
+                <Label text="{i18n>material}"/>
+                <t:template>
+                    <Text text="{dealerModel>Matnr}"/>
+                </t:template>
+            </t:Column>
+             <!-- Tanım -->
+             <t:Column width="12rem">
+                <Label text="{i18n>descriptionField}"/>
+                <t:template>
+                    <Text text="{dealerModel>Arktx}"/>
+                </t:template>
+            </t:Column>
+             <!-- Satınalma Belgesi -->
+             <t:Column width="9rem">
+                <Label text="{i18n>purchDoc}"/>
+                <t:template>
+                    <Text text="{dealerModel>Ebeln}"/>
+                </t:template>
+            </t:Column>
+             <!-- Referans Kalem -->
+             <t:Column width="6rem" hAlign="Center">
+                <Label text="{i18n>refItem}"/>
+                <t:template>
+                    <Text text="{dealerModel>Ebelp}"/>
+                </t:template>
+            </t:Column>
+             <!-- Belge Tarihi -->
+             <t:Column width="8rem" hAlign="Center">
+                <Label text="{i18n>docDate}"/>
+                <t:template>
+                    <Text text="{ path: 'dealerModel>Bldat', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd.MM.yyyy' } }"/>
+                </t:template>
+            </t:Column>
+        </t:columns>
+    </t:Table>
+</core:FragmentDefinition>

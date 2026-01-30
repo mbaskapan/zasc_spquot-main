@@ -1,0 +1,43 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        id="orgSelectionDialog"
+        title="{i18n>selectOrg}"
+        contentWidth="50rem">
+        <subHeader>
+            <Toolbar>
+                <SearchField id="orgSearchField" width="100%" placeholder="Arama" liveChange="onOrgSearch" />
+            </Toolbar>
+        </subHeader>
+        <content>
+            <Table
+                id="orgTable"
+                mode="SingleSelectMaster"
+                itemPress="onOrgItemPress"
+                items="{Organisations>/}">
+                <columns>
+                    <Column><Text text="{i18n>salesOrganisation}" /></Column>
+                    <Column><Text text="{i18n>salesOffice}" /></Column>
+                    <Column><Text text="{i18n>salesOrgResponsible}" /></Column>
+                    <Column><Text text="{i18n>distributionChannel}" /></Column>
+                    <Column><Text text="{i18n>division}" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active">
+                        <cells>
+                            <Text text="{Organisations>SalesOrgText}" />
+                            <Text text="{Organisations>SalesOfficeText}" />
+                            <Text text="{Organisations>SalesOrgRespText}" />
+                            <Text text="{Organisations>DisChannelText}" />
+                            <Text text="{Organisations>DivisionText}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <buttons>
+            <Button text="{i18n>cancel}" press="onOrgCancel"/>
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        id="processTypeSelectionDialog"
+        title="{i18n>selectProcessType}"
+        contentWidth="400px"
+        contentHeight="auto">
+        <content>
+            <List
+                id="processTypeTable"
+                mode="SingleSelectMaster"
+                items="{ProcessTypes>/}"
+                itemPress=".onProcessTypeItemPress">
+                <items>
+                    <StandardListItem
+                        title="{ProcessTypes>Value}"
+                        description="{ProcessTypes>Key}"
+                        type="Active"/>
+                </items>
+            </List>
+        </content>
+        <beginButton>
+            <Button text="{i18n>cancel}" press=".onProcessTypeCancel"/>
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,118 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:fb="sap.ui.comp.filterbar">
+  <Dialog showHeader="false">
+    <content>
+      <fb:FilterBar
+        header="{optionsModel>/Bupa/Title}"
+        search="handleBupaSearch"
+        showGoOnFB="false"
+        showClearOnFB="false"
+        showRestoreOnFB="false"
+        showFilterConfiguration="false"
+        filterBarExpanded="true">
+        <fb:filterItems>
+          <!-- Muhatap Numarası -->
+          <fb:FilterItem name="Partner" label="{i18n>bupaSHBpNumber}">
+            <fb:control>
+              <Input value="{optionsModel>/Bupa/Filters/Partner/oValue1}" submit="fireBupaFilterBarSearch"/>
+            </fb:control>
+          </fb:FilterItem>
+
+          <!-- Ad -->
+          <fb:FilterItem name="McName2" label="{i18n>bupaSHName}">
+            <fb:control>
+              <Input value="{optionsModel>/Bupa/Filters/McName2/oValue1}" submit="fireBupaFilterBarSearch"/>
+            </fb:control>
+          </fb:FilterItem>
+
+          <!-- Soyad -->
+          <fb:FilterItem name="McName1" label="{i18n>bupaSHSurname}">
+            <fb:control>
+              <Input value="{optionsModel>/Bupa/Filters/McName1/oValue1}" submit="fireBupaFilterBarSearch"/>
+            </fb:control>
+          </fb:FilterItem>
+
+          <!-- Kullanıcı Adı -->
+          <fb:FilterItem name="Username" label="{i18n>bupaSHUsername}" visible="{= ${optionsModel>/Bupa/Type} === 'EMP'}">
+            <fb:control>
+              <Input value="{optionsModel>/Bupa/Filters/Username/oValue1}" submit="fireBupaFilterBarSearch"/>
+            </fb:control>
+          </fb:FilterItem>
+
+          <!-- Personel Numarası -->
+          <fb:FilterItem name="Pernr" label="{i18n>bupaSHPernr}" visible="{= ${optionsModel>/Bupa/Type} === 'EMP'}">
+            <fb:control>
+              <Input value="{optionsModel>/Bupa/Filters/Pernr/oValue1}" submit="fireBupaFilterBarSearch"/>
+            </fb:control>
+          </fb:FilterItem>
+
+          <!-- Kurum Adı -->
+          <fb:FilterItem name="NameOrg" label="{i18n>bupaSHNameOrg}" visible="{= ${optionsModel>/Bupa/Type} === 'BP'}">
+            <fb:control>
+              <Input value="{optionsModel>/Bupa/Filters/NameOrg/oValue1}" submit="fireBupaFilterBarSearch"/>
+            </fb:control>
+          </fb:FilterItem>
+        </fb:filterItems>
+      </fb:FilterBar>
+
+      <!-- Employee -->
+      <Table
+        items="{optionsModel>/Partners}"
+        growingScrollToLoad="true"
+        growing="true"
+        visible="{= ${optionsModel>/Bupa/Type} === 'EMP'}"
+        busy="{optionsModel>/dialogBusy}">
+        <columns>
+          <Column width="6rem" hAlign="Center"><Text text="{i18n>bupaSHBpNumber}"/></Column>
+          <Column hAlign="Left"><Text text="{i18n>bupaSHName}"/></Column>
+          <Column hAlign="Left"><Text text="{i18n>bupaSHSurname}"/></Column>
+          <Column width="8rem"><Text text="{i18n>bupaSHUsername}"/></Column>
+          <Column width="6rem"><Text text="{i18n>bupaSHPernr}"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem vAlign="Middle" type="Active" press="handleBupaSelect">
+            <cells>
+              <Text text="{optionsModel>BpNumber}"/>
+              <Text text="{optionsModel>Firstname}"/>
+              <Text text="{optionsModel>Lastname}"/>
+              <Text text="{optionsModel>Username}"/>
+              <Text text="{optionsModel>Pernr}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+
+      <!-- Business Partner -->
+      <Table
+        items="{optionsModel>/Partners}"
+        growingThreshold="20"
+        growing="true"
+        visible="{= ${optionsModel>/Bupa/Type} === 'BP'}"
+        busy="{optionsModel>/dialogBusy}">
+        <columns>
+          <Column width="5rem" hAlign="Center"><Text text="{i18n>bupaSHBpNumber}"/></Column>
+          <Column hAlign="Left"><Text text="{i18n>bupaSHName}"/></Column>
+          <Column hAlign="Left"><Text text="{i18n>bupaSHSurname}"/></Column>
+          <Column width="12rem"><Text text="{i18n>bupaSHNameOrg}"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem vAlign="Middle" type="Active" press="handleBupaSelect">
+            <cells>
+              <Text text="{optionsModel>BpNumber}"/>
+              <Text text="{optionsModel>Firstname}"/>
+              <Text text="{optionsModel>Lastname}"/>
+              <Text text="{ parts: [{path:'optionsModel>Name1'},{path:'optionsModel>Name2'},{path:'optionsModel>Name3'},{path:'optionsModel>Name4'}], formatter:'.formatter.concatNameFormatter'}" wrapping="true"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+    <endButton>
+      <Button text="{i18n>dialogOK}" press="handleBupaSHClose"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>
+
+
